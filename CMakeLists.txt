@@ -11,8 +11,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(forge 
     src/main.cpp
+    src/cli.cpp
 )
 
 install(TARGETS forge
     RUNTIME DESTINATION bin
+)
+
+target_include_directories(forge
+    PRIVATE
+        ${PROJECT_SOURCE_DIR}/include
 )
