@@ -39,9 +39,12 @@ int run_cli(int argc, char *argv[]) {
       std::cerr << "Error: commands can not be conflinct." << std::endl;
       return 1;
     } else if (VERSION_FLAG == 1 && HELP_FLAG == 0) {
-      std::cout << "argv[" << 1 << "] is --version" << std::endl;
+      std::cout << "forge version: v0.0.1" << std::endl;
     } else if (VERSION_FLAG == 0 && HELP_FLAG == 1) {
-      std::cout << "argv[" << 1 << "] is --help" << std::endl;
+        std::cout<<"Usage: forge [option]\n"<<std::endl;
+        std::cout<<"Options:"<<std::endl;
+        std::cout<<"--help\t\tDisplay help information."<<std::endl;
+        std::cout<<"--version\tDisplay forge version."<<std::endl;
     }
   }
   return 0;
