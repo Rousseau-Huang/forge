@@ -12,6 +12,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 add_executable(forge 
     src/main.cpp
     src/cli.cpp
+    src/commands.cpp
 )
 
 install(TARGETS forge
