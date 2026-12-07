@@ -1,3 +1,3 @@
 #pragma once
 
-int launch(char* instance_name);
+int launch(const char* instance_name);

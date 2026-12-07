@@ -13,6 +13,7 @@ add_executable(forge
     src/main.cpp
     src/cli.cpp
     src/commands.cpp
+    src/output.cpp
 )
 
 install(TARGETS forge
