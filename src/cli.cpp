@@ -11,8 +11,7 @@ enum class Operation { None, Version, Help, Launch };
 int run_cli(int argc, char *argv[]) {
   Operation current_operation = Operation::None;
   const char *instance_name = nullptr;
-  int instance_provided = 0; // if this flag equal 1, that mean instance join in it,
-                         // so the next instance will miss.
+  int instance_provided = 0;
   for (int i = 1; i < argc; i++) {
     if (current_operation == Operation::None) {
       if (std::strcmp(argv[i], "--version") == 0) {
