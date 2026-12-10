@@ -2,5 +2,3 @@ build/
 cmake-build-*/
 .cache/
 *.o
-libvirt_connection_test
-libvirt_domain_test

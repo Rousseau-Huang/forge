@@ -3,8 +3,7 @@
 #include <iostream>
 
 int main() {
-  virConnectPtr conn =
-      connect_libvirt(); // get the virtual connection pointer that name conn
+  virConnectPtr conn = connect_libvirt();
   const char *xml = R"xml(
         <domain type='qemu'>
             <name>virtual-instance-test-1</name>
@@ -37,8 +36,6 @@ int main() {
     virConnectClose(conn);
     return 1;
   }
-
-  std::cout << "Domain defined:" << virDomainGetName(domain) << std::endl;
 
   virDomainFree(domain);
   virConnectClose(conn);
