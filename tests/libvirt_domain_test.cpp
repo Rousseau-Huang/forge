@@ -17,10 +17,29 @@ int main() {
             <devices>
                 <emulator>/usr/bin/qemu-system-x86_64</emulator>
                 <disk type='file' device='disk'>
-                    <driver name='qemu' type='qcow2'/>
-                    <source file='/var/lib/libvirt/images/forge-ubuntu.qcow2'/>
-                    <target dev='vda' bus='virtio'/>
+                  <driver name='qemu' type='qcow2'/>
+                  <source file='/var/lib/libvirt/images/forge/virtual-instance-test-1.qcow2'/>
+                  <target dev='vda' bus='virtio'/>
                 </disk>
+
+                <disk type='file' device='cdrom'>
+                  <driver name='qemu' type='raw'/>
+                  <source file='/var/lib/libvirt/images/forge/seed.iso'/>
+                  <target dev='sda' bus='sata'/>
+                  <readonly/>
+                </disk>
+                <serial type='pty'>
+                    <target port='0'/>
+                </serial>
+
+                <console type='pty'>
+                    <target type='serial' port='0'/>
+                </console>
+
+                <interface type='network'>
+                    <source network='default'/>
+                    <model type='virtio'/>
+                </interface>
             </devices>
         </domain>
     )xml";
